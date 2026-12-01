@@ -31,7 +31,7 @@ ship):
 | City size symbols | 53 (`0x00503b`): *city of population 0..25,000; 25,000..50,000; 50,000..100,000; 100,000+; capital* | `state/sav.py` city record `pop` + the icon pack's city glyphs (`godot/MapViewer.cs` nation) | data fields verified; bitmap rendering is asset-pack work |
 | Army size symbols | 54 (`0x00513a`): *0..25,000 troops; 25,000..50,000; 50,000..100,000* | `state/sav.py` army `troops` (sum of unit troops) | identical |
 | Fleet size symbols | 55 (`0x005203`): *10..25 ships; 26..50; 51..100* | `state/sav.py` fleet `ships` (`ARMY_OFF`-style record) | **differs at the boundaries** (corrected 2026-10-22): the marker code `FUN_0044A878` bands ships **< 25 / 25–49 / ≥ 50**, so 25 and 50 ships already show the next symbol ([2026-10-22 manual consolidation](2026-10-22-manual133-contradictions-consolidated.md)) |
-| National colours | 56 (`0x0052ce`): lists the 16 names | `godot/MapViewer.cs` `OwnerColor(code)` (T97-corrected), [`nation-marker-colours.md`](nation-marker-colours.md) for (background, foreground) pairs | data observed by screenshot; **DAT location still open** |
+| National colours | 56 (`0x0052ce`): lists the 16 names | `godot/MapViewer.cs` `OwnerColor(code)` (T97-corrected), [`nation-marker-colours.md`](2026-09-29-nation-marker-colours.md) for (background, foreground) pairs | data observed by screenshot; **DAT location still open** |
 | Unit costs (initial, quarterly, per 200 men) | 60 (`0x005f44`): LI 2/1, HI 20/2, Ar 4/1, LC 15/3, HC 30/4 | DAT 0x1F2F0 stat table columns `+0x22` (initial) and `+0x24` (quarterly); [`unit-type-stat-table-in-dat.md`](unit-type-stat-table-in-dat.md) + [`decompiled-recruitment-cost-formula.md`](decompiled-recruitment-cost-formula.md) | **identical** |
 | Unit details (moves, shots, range, damage, size) | 61 (`0x00613a`): LI 4 / 7 / 1 / 18 / 15000; HI 2 / 0 / 0 / 2 / 6000; Ar 4 / 25 / 2 / 18 / 3500; LC 6 / 9 / 1 / 15 / 7000; HC 5 / 0 / 0 / 4 / 2500 | DAT 0x1F2F0 columns `+0x18` (moves), `+0x1A` (battalion size), `+0x1C` (shots), `+0x1E` (range), `+0x20` (shot damage) | **identical** |
 | Unit type vs type | 62 (`0x006322`): LI 15 4 20 5 3; HI 60 5 65 15 8; Ar 10 3 18 5 3; LC 25 8 28 15 8; HC 18 12 20 12 8 | DAT 0x1F7A6 melee matrix; [`combat-type-effectiveness-matrix.md`](combat-type-effectiveness-matrix.md) (with the 2026-10-04 correction note) | **identical** (the report's *location* correction moved from 0x1F3B8 to 0x1F7A6, but the 25 values are unchanged and match the help verbatim) |
@@ -91,7 +91,7 @@ details table.
     recruit cost initial, recruit cost quarterly, AI combat value)
   - [`combat-type-effectiveness-matrix.md`](combat-type-effectiveness-matrix.md)
     → 5×5 melee matrix at DAT 0x1F7A6 (corrected)
-  - [`nation-marker-colours.md`](nation-marker-colours.md) → (background,
+  - [`nation-marker-colours.md`](2026-09-29-nation-marker-colours.md) → (background,
     foreground) per nation, observed by screenshot
   - [`decompiled-recruitment-cost-formula.md`](decompiled-recruitment-cost-formula.md)
     → the per-type table that produces H05's "per 200 men" cost, with two
