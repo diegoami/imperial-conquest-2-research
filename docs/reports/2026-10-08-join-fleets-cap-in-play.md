@@ -182,7 +182,7 @@ d16e0f39c0c4ba4cb954cd1bce43939a28cfa69a5c7cb499283d270c52433208  trial-101-post
 
 ## Related
 
-- [`2026-10-05-player-facing-feature-inventory.md`](2025-10-05-player-facing-feature-inventory.md)
+- [`2026-10-05-player-facing-feature-inventory.md`](2026-10-05-player-facing-feature-inventory.md)
   row L11 — this report's evidence column is appended in the inventory
   with the L11 sub-bullet re-tagged to `[confirmed, partial]`.
 - [`2026-10-08-news-and-messages-l01-l14.md`](2026-10-08-news-and-messages-l01-l14.md)
