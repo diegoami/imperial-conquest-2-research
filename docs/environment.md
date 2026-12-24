@@ -19,6 +19,26 @@ install only what the chosen script needs. Wine, .NET and a game launch are not
 needed for static research or migration. A decompilation text dump is not a Ghidra
 project; deeper computed-pointer analysis may require setting up Ghidra separately.
 
+**The original executable and its companions** (private; never commit them). The source is the Drive folder
+`gdrive:IC2/original/` (`$IC2_DRIVE_ASSETS`). In a fresh cloud session, from this checkout:
+
+```bash
+bash scripts/fetch-original-inputs.sh --decompile --ghidra ~/ic2-original
+export IC2_DECOMPILE=~/ic2-original/decompile
+```
+
+It copies the EXE, DAT and HLP with `rclone copyto`, checks size and SHA-256, refuses a destination inside a Git
+repository, never overwrites a file, and exits nonzero unless everything it pins is verified. It needs only the
+`gdrive:` remote (injected `RCLONE_CONFIG_GDRIVE_*` variables in the cloud). `--decompile` adds the text extracts
+described below and `--ghidra` the existing Ghidra project (about 21 MiB, not pinned); leave them out if not needed.
+
+- **Only `Imperial Conquest 2.exe` is the original** (1,166,336 bytes, sha256 starting `9d753d5d`). The `fast`, `watch`
+  and `rollingsave` executables beside it are patched builds. `Imperial Conquest 2 fast.exe` has the same size and
+  differs in 2 bytes, so check the hash, never the size or name alone.
+- Addresses: PE32 i386, image base `0x400000`, entry point `0x45c300`, `CODE` at `0x401000`.
+- The saved Ghidra project was made with Ghidra 12.1.3 and records the original's MD5 and SHA-256 as its imported file
+  (checked 2026-12-24 by searching its database; the project was not opened, as Ghidra is not installed in the cloud).
+
 **The private decompilation** (never commit it, never bundle it publicly).
 - **Source of truth (owner rule, 2026-11-04): the Drive folder `gdrive:IC2/decompilation/`.** Sessions run on several
   computers and in the cloud, so never assume a local copy exists.
