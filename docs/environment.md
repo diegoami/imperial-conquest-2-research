@@ -19,6 +19,38 @@ install only what the chosen script needs. Wine, .NET and a game launch are not
 needed for static research or migration. A decompilation text dump is not a Ghidra
 project; deeper computed-pointer analysis may require setting up Ghidra separately.
 
+**The original executable and its companions** (private; never commit them). The source is the Drive folder
+`gdrive:IC2/original/` (`$IC2_DRIVE_ASSETS`). In a fresh cloud session, from this checkout:
+
+```bash
+bash scripts/fetch-original-inputs.sh --decompile --ghidra ~/ic2-original
+export IC2_DECOMPILE=~/ic2-original/decompile
+```
+
+It copies the EXE, DAT and HLP with `rclone copyto`, checks size and SHA-256, refuses a destination inside a Git
+repository, never overwrites a file, and exits nonzero unless everything it pins is verified. It needs only the
+`gdrive:` remote (injected `RCLONE_CONFIG_GDRIVE_*` variables in the cloud). `--decompile` adds the text extracts
+described below and `--ghidra` the existing Ghidra project (about 21 MiB, not pinned); leave them out if not needed.
+
+- **Only `Imperial Conquest 2.exe` is the original** (1,166,336 bytes, sha256 starting `9d753d5d`). The `fast`, `watch`
+  and `rollingsave` executables beside it are patched builds. `Imperial Conquest 2 fast.exe` has the same size and
+  differs in 2 bytes, so check the hash, never the size or name alone.
+- Addresses: PE32 i386, image base `0x400000`, entry point `0x45c300`, `CODE` at `0x401000`.
+- **Ghidra in the cloud.** `bash scripts/setup-ghidra.sh` installs Ghidra 12.1.3 (hash-pinned) in `~/tools` and makes a
+  working copy of the project in `~/ic2-ghidra`; the fetched project itself is never opened. Keep to 12.1.3, which made
+  the project and the pinned dump, unless a separate copy is used for comparison. Run scripts against the copy:
+
+  ```bash
+  ~/tools/ghidra_12.1.3_PUBLIC/support/analyzeHeadless ~/ic2-ghidra/project IC2 -process "Imperial Conquest 2.exe" \
+    -readOnly -noanalysis -scriptPath ~/ic2-original/decompile/scripts \
+    -postScript ExportAllInRange.java ~/ic2-ghidra/out/functions.txt 00401338 0045c300
+  ```
+
+- **Checked 2026-12-24:** the project's program carries the original's SHA-256. That export (about 30 seconds) gives
+  1,885 functions against 1,881 in the pinned `all_app_functions.txt`: 1,878 are identical, `0045a780`, `0045a9e0` and
+  `0045aad4` differ only in how they name calls to the new functions, and `0040a733`, `004481a0`, `004487c4` and `00448aa4` are only in the project. Line numbers
+  therefore shift: `:NNNNN` citations always mean the pinned dump, never a new export.
+
 **The private decompilation** (never commit it, never bundle it publicly).
 - **Source of truth (owner rule, 2026-11-04): the Drive folder `gdrive:IC2/decompilation/`.** Sessions run on several
   computers and in the cloud, so never assume a local copy exists.
