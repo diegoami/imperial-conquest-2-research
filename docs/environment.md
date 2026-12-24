@@ -36,8 +36,20 @@ described below and `--ghidra` the existing Ghidra project (about 21 MiB, not pi
   and `rollingsave` executables beside it are patched builds. `Imperial Conquest 2 fast.exe` has the same size and
   differs in 2 bytes, so check the hash, never the size or name alone.
 - Addresses: PE32 i386, image base `0x400000`, entry point `0x45c300`, `CODE` at `0x401000`.
-- The saved Ghidra project was made with Ghidra 12.1.3 and records the original's MD5 and SHA-256 as its imported file
-  (checked 2026-12-24 by searching its database; the project was not opened, as Ghidra is not installed in the cloud).
+- **Ghidra in the cloud.** `bash scripts/setup-ghidra.sh` installs Ghidra 12.1.3 (hash-pinned) in `~/tools` and makes a
+  working copy of the project in `~/ic2-ghidra`; the fetched project itself is never opened. Keep to 12.1.3, which made
+  the project and the pinned dump, unless a separate copy is used for comparison. Run scripts against the copy:
+
+  ```bash
+  ~/tools/ghidra_12.1.3_PUBLIC/support/analyzeHeadless ~/ic2-ghidra/project IC2 -process "Imperial Conquest 2.exe" \
+    -readOnly -noanalysis -scriptPath ~/ic2-original/decompile/scripts \
+    -postScript ExportAllInRange.java ~/ic2-ghidra/out/functions.txt 00401338 0045c300
+  ```
+
+- **Checked 2026-12-24:** the project's program carries the original's SHA-256. That export (about 30 seconds) gives
+  1,885 functions against 1,881 in the pinned `all_app_functions.txt`: 1,878 are identical, `0045a780`, `0045a9e0` and
+  `0045aad4` differ only in how they name calls to the new functions, and `0040a733`, `004481a0`, `004487c4` and `00448aa4` are only in the project. Line numbers
+  therefore shift: `:NNNNN` citations always mean the pinned dump, never a new export.
 
 **The private decompilation** (never commit it, never bundle it publicly).
 - **Source of truth (owner rule, 2026-11-04): the Drive folder `gdrive:IC2/decompilation/`.** Sessions run on several
